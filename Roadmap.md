@@ -13,7 +13,7 @@ We want to efficiently break down the work for an initial implementation. My ide
   + Find out if feasible to just target CPython bytecodes.
   + If not, either:
     - Define an IR akin to CMUCL-Python's VMR and write an interpreter for this IR.
-      - Would be easy to produce machine code for this.
+      - Would be easy to produce machine code from this.
     - Simply write an IR interpreter. 
 - Figure out how to bootstrap nicely (P4)
 - Write runtime system
