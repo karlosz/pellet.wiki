@@ -9,3 +9,6 @@ We need to record debug-info in order keep good debugging information, since opt
 
 ** Local call and contification
 This is an important part of our scheme for compilation units. We want to statically resolve function names as much as possible when compiling in bulk. (Similar to the block compilation facility in Python.) "Components" in Python terminology form the basis of these IR units. We always treat calls to internal defines as local calls. When new local calls are recognized, we can consider contifying functions which can be straightforwardly integrated into some sort of caller. The precise (and maximal) criterion for doing so is described in "Contification using Dominators" by Fluet.
+
+** Dynamic dispatch
+All data in a Python program is represented by objects, so an efficient implementation of dynamic dispatch is critical to overall performance. Dynamic dispatch can be implemented simply using table lookups, but we want to avoid doing this as much as possible. Type inference should allow the compiler to turn inferred monomorphic method invocations into static calls or inline code, and inferred polymorphic invocations into jump tables.
