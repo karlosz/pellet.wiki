@@ -1,0 +1,11 @@
+* General goals
+** Dependency tracking
+We want to record dependencies among top level definitions as much as possible, so that
+- Redefining inlined functions recompiles all dependent functions automatically
+  - One possible implementation strategy is to record IR for each definition such that the inlined function can be straightforwardly recompiled into the dependent functions.
+
+** Debugging
+We need to record debug-info in order keep good debugging information, since optimizations will kill things.
+
+** Local call and contification
+This is an important part of our scheme for compilation units. We want to statically resolve function names as much as possible when compiling in bulk. (Similar to the block compilation facility in Python.) "Components" in Python terminology form the basis of these IR units. We always treat calls to internal defines as local calls. When new local calls are recognized, we can consider contifying functions which can be straightforwardly integrated into some sort of caller. The precise (and maximal) criterion for doing so is described in "Contification using Dominators" by Fluet.
